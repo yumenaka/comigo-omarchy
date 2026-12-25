@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as Controls
 import qs.Commons
@@ -24,7 +25,7 @@ Page {
   Component.onCompleted:Qt.callLater(promptLogin)
   Connections {
     target:root.svc
-    function onConnectionKeyChanged(){loginDialog.close();root.loginPrompted=false;Qt.callLater(root.promptLogin)}
+    function onEndpointChanged(){loginDialog.close();root.loginPrompted=false;Qt.callLater(root.promptLogin)}
     function onLoginFinished(success,errorKey){
       if(!loginDialog.visible)return
       loginDialog.submitting=false
@@ -42,7 +43,15 @@ Page {
   }
   Card {
     width:parent.width
-    Field {id:endpoint;objectName:"serverURL";settingKey:"serverURL";label:root.t("endpoint");sourceValue:root.svc ? root.svc.settings.serverURL : ""}
+    Field {
+      id:endpoint
+      objectName:"serverURL"
+      settingKey:"serverURL"
+      label:root.t("endpoint")
+      sourceValue:root.svc ? root.svc.settings.serverURL : ""
+      // 退出编辑后恢复面板快捷键，保留未保存草稿。
+      Keys.onEscapePressed:root.dialogHost.forceActiveFocus()
+    }
     Row {
       spacing:Style.space(8)
       Action {text:root.t(root.svc && root.svc.connected ? "disconnect" : "connect");enabled:!!root.svc;objectName:"saveSettings";onClicked:{if(root.svc.connected)root.svc.disconnectServer();else {root.loginPrompted=false;root.svc.connectServer(endpoint.change());Qt.callLater(root.promptLogin)}}}
@@ -73,7 +82,7 @@ Page {
     property string errorKey:""
     // 显式归还焦点；所有关闭路径都清空凭据，提交后立即清空密码。
     onOpened:{errorKey="";submitting=false;username.forceActiveFocus()}
-    onClosed:{username.clear();password.clear();errorKey="";submitting=false;if(root.panelOpen && root.visible)endpoint.forceActiveFocus()}
+    onClosed:{username.clear();password.clear();errorKey="";submitting=false;if(root.panelOpen && root.visible)root.dialogHost.forceActiveFocus()}
     function submit(){
       if(!submitLogin.enabled)return
       errorKey="";submitting=true

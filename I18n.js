@@ -94,7 +94,7 @@ var messages = {
     "http_error_note": "The service responded, but its full status is unavailable. Refresh or check the service.",
     "api_config_note": "Enter the full Comigo service URL. Manage libraries and startup in web settings.",
     "nav_status": "Status",
-    "open": "Open reader",
+    "open": "Open in browser",
     "copy": "Copy reading URL",
     "previous_ip": "Previous reading IP",
     "next_ip": "Next reading IP",

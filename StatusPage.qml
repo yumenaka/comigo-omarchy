@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Commons
 import qs.Commons as Commons
@@ -34,9 +35,10 @@ Page {
     InfoRow {width:parent.width;label:root.t("connections");value:String(root.svc && root.svc.info.connections !== undefined ? root.svc.info.connections : "—")}
   }
   component RateCard: Card {
+    id:rateCard
     required property string title
     property var rate
-    Text {text:parent.parent.title;color:Util.alpha(Commons.Color.popups.text,0.6);font.family:Style.font.family;font.pixelSize:Style.font.bodySmall}
-    Text {text:(root.svc ? root.svc.bytes(parent.parent.rate) : "—")+"/s";color:Commons.Color.accent;font.family:Style.font.family;font.pixelSize:Style.font.heading;font.bold:true}
+    Text {text:rateCard.title;color:Util.alpha(Commons.Color.popups.text,0.6);font.family:Style.font.family;font.pixelSize:Style.font.bodySmall}
+    Text {text:(root.svc ? root.svc.bytes(rateCard.rate) : "—")+"/s";color:Commons.Color.accent;font.family:Style.font.family;font.pixelSize:Style.font.heading;font.bold:true}
   }
 }
